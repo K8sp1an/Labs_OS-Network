@@ -23,13 +23,13 @@ sudo adduser user2
 
 ### 1.2. Создание групп и добавление пользователей
 
-Созданы две группы — `testers` и `developers` — с помощью команды `groupadd`:
+Созданы две группы - `testers` и `developers` - с помощью команды `groupadd`:
 
 
 ![2/group_create_testers.png](2/group_create_testers.png)
 ![2/image.png](2/image.png)
 
-Далее пользователи распределены по группам с помощью `gpasswd -a` и `usermod -aG`: пользователь `admin` добавлен в группу `developers`, а `user1`, `user2` и `test` — в группу `testers`:
+Далее пользователи распределены по группам с помощью `gpasswd -a` и `usermod -aG`: пользователь `admin` добавлен в группу `developers`, а `user1`, `user2` и `test` - в группу `testers`:
 
 ![image.png](2/image.png)
 ![group_add_user_test.png](2/group_add_user_test.png)
@@ -54,7 +54,7 @@ sudo adduser user2
 
 ### 2.2. Настройка владельцев и прав доступа
 
-Согласно заданию, только пользователь `admin` должен иметь права на редактирование файлов в каталоге `data` (`700` — полный доступ только владельцу `admin`), а группа `developers` должна иметь права на чтение и запись в каталог `logs` (`770` — полный доступ владельцу `admin` и группе `developers`):
+Согласно заданию, только пользователь `admin` должен иметь права на редактирование файлов в каталоге `data` (`700` - полный доступ только владельцу `admin`), а группа `developers` должна иметь права на чтение и запись в каталог `logs` (`770` - полный доступ владельцу `admin` и группе `developers`):
 
 ![2/group_user_perm_data.png](2/group_user_perm_data.png)
 
@@ -62,8 +62,8 @@ sudo adduser user2
 
 
 Проверка назначенных прав доступа показала:
-- для `data`: `drwx------ 2 admin admin` — доступ есть только у пользователя `admin`;
-- для `logs`: `drwxrwx--- 2 admin developers` — чтение, запись и вход в каталог доступны владельцу `admin` и участникам группы `developers`.
+- для `data`: `drwx------ 2 admin admin` - доступ есть только у пользователя `admin`;
+- для `logs`: `drwxrwx--- 2 admin developers` - чтение, запись и вход в каталог доступны владельцу `admin` и участникам группы `developers`.
 
 ![2/perm_data.png](2/perm_data.png)
 ![2/perm_log.png](2/perm_logs.png)
